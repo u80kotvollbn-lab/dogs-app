@@ -1,14 +1,19 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import dogs from './data/dogs.json'
+import type { Dog } from './types.ts'
+
+const typedDogs: Dog[] = dogs as Dog[]
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
+      <h1>Psy ({typedDogs.length})</h1>
+      <ul>
+        {typedDogs.map((dog) => (
+          <li key={dog.id}>
+            {dog.name} — {dog.weight} kg — {dog.price} PLN
+          </li>
+        ))}
+      </ul>
     </>
   )
 }

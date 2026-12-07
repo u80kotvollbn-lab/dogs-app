@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "name": "Labrador Retriever",
+    "weight": 30,
+    "price": 7000,
+    "description": "Przyjazny, energiczny pies rodzinny, chętny do nauki i aktywności."
+  },
+  {
+    "id": 2,
+    "name": "Chihuahua",
+    "weight": 2.5,
+    "price": 6000,
+    "description": "Bardzo mały, czujny pies, który mocno przywiązuje się do opiekuna."
+  },
+  {
+    "id": 3,
+    "name": "Owczarek niemiecki",
+    "weight": 32,
+    "price": 6000,
+    "description": "Inteligentny i wszechstronny pies, potrzebujący ruchu oraz regularnego szkolenia."
+  },
+  {
+    "id": 4,
+    "name": "Golden Retriever",
+    "weight": 30,
+    "price": 8000,
+    "description": "Łagodny, towarzyski pies, zwykle dobrze odnajdujący się w rodzinie."
+  },
+  {
+    "id": 5,
+    "name": "Beagle",
+    "weight": 12,
+    "price": 6000,
+    "description": "Wesoły pies gończy o silnym węchu i dużej potrzebie aktywności."
+  },
+  {
+    "id": 6,
+    "name": "Buldog francuski",
+    "weight": 12,
+    "price": 9000,
+    "description": "Kompaktowy, kontaktowy pies do towarzystwa; wymaga uwagi na zdrowie i komfort oddychania."
+  },
+  {
+    "id": 7,
+    "name": "Pudel miniaturowy",
+    "weight": 6,
+    "price": 7000,
+    "description": "Bystry i aktywny pies, którego kręcona sierść wymaga regularnej pielęgnacji."
+  },
+  {
+    "id": 8,
+    "name": "Yorkshire Terrier",
+    "weight": 3,
+    "price": 6000,
+    "description": "Mały, odważny pies o długiej sierści wymagającej systematycznej pielęgnacji."
+  },
+  {
+    "id": 9,
+    "name": "Cocker Spaniel angielski",
+    "weight": 13,
+    "price": 6500,
+    "description": "Wesoły, czuły pies myśliwski, który potrzebuje spacerów i zajęć."
+  },
+  {
+    "id": 10,
+    "name": "Siberian Husky",
+    "weight": 24,
+    "price": 7000,
+    "description": "Wytrzymały i energiczny pies zaprzęgowy, potrzebujący dużo ruchu."
+  },
+  {
+    "id": 11,
+    "name": "Jamnik",
+    "weight": 8,
+    "price": 5500,
+    "description": "Odważny, ciekawski pies o wydłużonej sylwetce i silnym instynkcie łowieckim."
+  },
+  {
+    "id": 12,
+    "name": "Border Collie",
+    "weight": 18,
+    "price": 7000,
+    "description": "Bardzo inteligentny pies pasterski, wymagający ruchu i zadań umysłowych."
+  },
+  {
+    "id": 13,
+    "name": "Shih Tzu",
+    "weight": 6,
+    "price": 6500,
+    "description": "Przyjazny pies do towarzystwa, którego długa sierść wymaga regularnej pielęgnacji."
+  },
+  {
+    "id": 14,
+    "name": "Rottweiler",
+    "weight": 48,
+    "price": 7000,
+    "description": "Silny i pewny siebie pies, potrzebujący odpowiedzialnego prowadzenia i szkolenia."
+  },
+  {
+    "id": 15,
+    "name": "Bokser",
+    "weight": 28,
+    "price": 6500,
+    "description": "Żywiołowy, oddany pies rodzinny, który lubi zabawę i aktywność."
+  },
+  {
+    "id": 16,
+    "name": "Owczarek szetlandzki",
+    "weight": 8,
+    "price": 6500,
+    "description": "Czujny i pojętny pies pasterski o obfitej sierści."
+  },
+  {
+    "id": 17,
+    "name": "Cavalier King Charles Spaniel",
+    "weight": 7,
+    "price": 8000,
+    "description": "Łagodny pies do towarzystwa, zwykle chętnie spędzający czas z ludźmi."
+  },
+  {
+    "id": 18,
+    "name": "Akita Inu",
+    "weight": 38,
+    "price": 9000,
+    "description": "Spokojny, niezależny pies o silnym charakterze, wymagający doświadczonego opiekuna."
+  },
+  {
+    "id": 19,
+    "name": "Bichon Frisé",
+    "weight": 6,
+    "price": 7000,
+    "description": "Radosny, niewielki pies do towarzystwa z kręconą sierścią wymagającą pielęgnacji."
+  },
+  {
+    "id": 20,
+    "name": "Dog niemiecki",
+    "weight": 70,
+    "price": 8000,
+    "description": "Bardzo duży, zwykle łagodny pies, któremu trzeba zapewnić dużo przestrzeni."
+  }
+]
