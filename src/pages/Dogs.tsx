@@ -2,12 +2,16 @@ import { useMemo, useState } from 'react'
 import dogs from '../data/dogs.json'
 import type { Dog } from '../types.ts'
 import { DogCard } from '../components/DogCard/DogCard.tsx'
+import { SortOrderType } from '../types/SortOrder.ts'
 import './Dogs.css'
 
 const dogList: Dog[] = dogs as Dog[]
 
 export const Dogs = () => {
   const [searchTerm, setSearchTerm] = useState('')
+  const [sortOrder, setSortOrder] = useState<SortOrderType>(
+    SortOrderType.DEFAULT,
+  )
 
   const filteredDogs = useMemo(
     () =>
@@ -21,19 +25,40 @@ export const Dogs = () => {
     [searchTerm],
   )
 
+  const getSortedDogs = (list: Dog[]) => {
+    switch (sortOrder) {
+      case 'A-Z':
+        return [...list].sort((a, b) => a.name.localeCompare(b.name, 'pl'))
+      case 'Cena: od najniższej':
+        return [...list].sort((a, b) => a.price - b.price)
+      case 'Cena: od najwyższej':
+        return [...list].sort((a, b) => b.price - a.price)
+      default:
+        return list
+    }
+  }
+
   const getDogsList = () => {
     if (filteredDogs.length === 0) {
       return <span>Nie znaleziono psów o podanej nazwie.</span>
     }
     return (
       <ul className="dogs-page__list">
-        {filteredDogs.map((dog) => (
+        {getSortedDogs(filteredDogs).map((dog) => (
           <li key={dog.id}>
             <DogCard dog={dog} />
           </li>
         ))}
       </ul>
     )
+  }
+
+  const getSortMethod = () => {
+    return Object.values(SortOrderType).map((sortOrder: string) => (
+      <option key={sortOrder} value={sortOrder}>
+        {sortOrder}
+      </option>
+    ))
   }
 
   return (
@@ -49,6 +74,16 @@ export const Dogs = () => {
           value={searchTerm}
           onChange={(event) => setSearchTerm(event.target.value)}
         />
+      </div>
+      <div>
+        <select
+          value={sortOrder}
+          onChange={(event) =>
+            setSortOrder(event.target.value as SortOrderType)
+          }
+        >
+          {getSortMethod()}
+        </select>
       </div>
       <div id="dogs-page__info">
         <p aria-live="polite">Znaleziono {filteredDogs.length} ras</p>
