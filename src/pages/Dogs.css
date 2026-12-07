@@ -1,0 +1,49 @@
+.dogs-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.dogs-page h1 {
+  margin: 0;
+}
+
+.dogs-page__search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 400px;
+}
+
+.dogs-page__search label {
+  font-weight: 600;
+}
+
+.dogs-page__search input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  background-color: #fff;
+  color: inherit;
+}
+
+.dogs-page__search input:focus {
+  outline: none;
+  border-color: #64748b;
+  box-shadow: 0 0 0 3px rgb(100 116 139 / 15%);
+}
+
+.dogs-page__list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, 280px), 1fr)
+  );
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
