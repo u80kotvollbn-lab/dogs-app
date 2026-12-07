@@ -47,3 +47,40 @@
   padding: 0;
   list-style: none;
 }
+
+.dog-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+  padding: 20px;
+  margin: 16px 0;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+}
+
+.dog-details dt {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.dog-details dd {
+  margin: 0;
+  color: #1e293b;
+}
+
+.dog-details dd strong {
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .dog-details {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .dog-details dd {
+    margin-bottom: 12px;
+  }
+}
