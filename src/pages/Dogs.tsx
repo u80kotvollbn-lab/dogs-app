@@ -1,5 +1,6 @@
 import dogs from '../data/dogs.json'
 import type { Dog } from '../types.ts'
+import { DogCard } from '../components/DogCard/DogCard.tsx'
 
 const dogList: Dog[] = dogs as Dog[]
 
@@ -12,11 +13,7 @@ export const Dogs = () => {
       <ul>
         {dogList.map((dog) => (
           <li key={dog.id}>
-            <h2>{dog.name}</h2>
-            <p>
-              Waga: {dog.weight} kg | Cena: {dog.price} PLN
-            </p>
-            <p>{dog.description}</p>
+            <DogCard dog={dog} />
           </li>
         ))}
       </ul>
