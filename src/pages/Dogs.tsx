@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import dogs from '../data/dogs.json'
 import type { Dog } from '../types.ts'
 import { DogCard } from '../components/DogCard/DogCard.tsx'
@@ -7,6 +8,46 @@ import { DogSizeType } from '../types/DogSize.ts'
 import './Dogs.css'
 
 const dogList: Dog[] = dogs as Dog[]
+
+const sortToParam: Record<SortOrderType, string | null> = {
+  [SortOrderType.DEFAULT]: null,
+  [SortOrderType.NAME_ASC]: 'name-asc',
+  [SortOrderType.PRICE_ASC]: 'price-asc',
+  [SortOrderType.PRICE_DESC]: 'price-desc',
+}
+
+const paramToSort = (param: string | null): SortOrderType => {
+  switch (param) {
+    case 'name-asc':
+      return SortOrderType.NAME_ASC
+    case 'price-asc':
+      return SortOrderType.PRICE_ASC
+    case 'price-desc':
+      return SortOrderType.PRICE_DESC
+    default:
+      return SortOrderType.DEFAULT
+  }
+}
+
+const sizeToParam: Record<DogSizeType, string | null> = {
+  [DogSizeType.ALL]: null,
+  [DogSizeType.SMALL]: 'small',
+  [DogSizeType.MEDIUM]: 'medium',
+  [DogSizeType.LARGE]: 'large',
+}
+
+const paramToSize = (param: string | null): DogSizeType => {
+  switch (param) {
+    case 'small':
+      return DogSizeType.SMALL
+    case 'medium':
+      return DogSizeType.MEDIUM
+    case 'large':
+      return DogSizeType.LARGE
+    default:
+      return DogSizeType.ALL
+  }
+}
 
 const getDogSize = (weight: number): DogSizeType => {
   if (weight <= 5) {
@@ -20,10 +61,9 @@ const getDogSize = (weight: number): DogSizeType => {
 
 export const Dogs = () => {
   const [searchTerm, setSearchTerm] = useState('')
-  const [sortOrder, setSortOrder] = useState<SortOrderType>(
-    SortOrderType.DEFAULT,
-  )
-  const [size, setSize] = useState<DogSizeType>(DogSizeType.ALL)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const sortOrder = paramToSort(searchParams.get('sort'))
+  const size = paramToSize(searchParams.get('size'))
 
   const filteredDogs = useMemo(
     () =>
@@ -83,6 +123,32 @@ export const Dogs = () => {
     ))
   }
 
+  const updateSortOrder = (value: SortOrderType) => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev)
+      const param = sortToParam[value]
+      if (param) {
+        next.set('sort', param)
+      } else {
+        next.delete('sort')
+      }
+      return next
+    })
+  }
+
+  const updateSize = (value: DogSizeType) => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev)
+      const param = sizeToParam[value]
+      if (param) {
+        next.set('size', param)
+      } else {
+        next.delete('size')
+      }
+      return next
+    })
+  }
+
   return (
     <section className="dogs-page">
       <h1>Lista ras psów</h1>
@@ -100,7 +166,7 @@ export const Dogs = () => {
       <div>
         <select
           value={size}
-          onChange={(event) => setSize(event.target.value as DogSizeType)}
+          onChange={(event) => updateSize(event.target.value as DogSizeType)}
           className="dogs-page__search"
         >
           {getSizes()}
@@ -109,7 +175,7 @@ export const Dogs = () => {
         <select
           value={sortOrder}
           onChange={(event) =>
-            setSortOrder(event.target.value as SortOrderType)
+            updateSortOrder(event.target.value as SortOrderType)
           }
         >
           {getSortMethod()}
