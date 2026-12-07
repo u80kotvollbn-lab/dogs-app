@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router'
+import { useOutletContext, useSearchParams } from 'react-router'
+import type { DogsOutletContext } from '../layouts/DogsLayout.tsx'
 import dogs from '../data/dogs.json'
 import type { Dog } from '../types.ts'
 import { DogCard } from '../components/DogCard/DogCard.tsx'
@@ -61,6 +62,7 @@ const getDogSize = (weight: number): DogSizeType => {
 
 export const Dogs = () => {
   const [searchTerm, setSearchTerm] = useState('')
+  const { favorites } = useOutletContext<DogsOutletContext>()
   const [searchParams, setSearchParams] = useSearchParams()
   const sortOrder = paramToSort(searchParams.get('sort'))
   const size = paramToSize(searchParams.get('size'))
@@ -183,6 +185,7 @@ export const Dogs = () => {
       </div>
       <div id="dogs-page__info">
         <p aria-live="polite">Znaleziono {filteredDogs.length} ras</p>
+        <p>Ulubione rasy: {favorites.length}</p>
       </div>
       {getDogsList()}
     </section>
