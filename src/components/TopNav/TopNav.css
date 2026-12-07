@@ -1,22 +1,32 @@
 .top-nav {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 1rem 1.5rem;
-  border-bottom: 1px solid #e5e5e5;
+  align-items: center;
+  padding: 20px 32px;
+  background-color: #1e293b;
+  color: white;
 }
 
 .top-nav__logo {
+  color: white;
+  font-size: 20px;
   font-weight: 700;
-  font-size: 1.25rem;
   text-decoration: none;
-  color: inherit;
 }
 
 .top-nav__links {
   display: flex;
-  gap: 1rem;
-  list-style: none;
+  gap: 24px;
   margin: 0;
   padding: 0;
+  list-style: none;
+}
+
+.top-nav__links a {
+  color: white;
+  text-decoration: none;
+}
+
+.top-nav__links a:hover {
+  text-decoration: underline;
 }

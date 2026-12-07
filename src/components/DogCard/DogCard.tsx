@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import type { Dog } from '../../types.ts'
 import './DogCard.css'
 
@@ -21,6 +22,8 @@ export const DogCard = ({ dog }: DogCardProps) => {
           <dd>{dog.price} PLN</dd>
         </div>
       </dl>
+
+      <Link to={`/dogs/${dog.id}`}>Zobacz szczegóły</Link>
     </article>
   )
 }
