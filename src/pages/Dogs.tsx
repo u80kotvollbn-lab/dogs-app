@@ -3,15 +3,27 @@ import dogs from '../data/dogs.json'
 import type { Dog } from '../types.ts'
 import { DogCard } from '../components/DogCard/DogCard.tsx'
 import { SortOrderType } from '../types/SortOrder.ts'
+import { DogSizeType } from '../types/DogSize.ts'
 import './Dogs.css'
 
 const dogList: Dog[] = dogs as Dog[]
+
+const getDogSize = (weight: number): DogSizeType => {
+  if (weight <= 5) {
+    return DogSizeType.SMALL
+  }
+  if (weight <= 10) {
+    return DogSizeType.MEDIUM
+  }
+  return DogSizeType.LARGE
+}
 
 export const Dogs = () => {
   const [searchTerm, setSearchTerm] = useState('')
   const [sortOrder, setSortOrder] = useState<SortOrderType>(
     SortOrderType.DEFAULT,
   )
+  const [size, setSize] = useState<DogSizeType>(DogSizeType.ALL)
 
   const filteredDogs = useMemo(
     () =>
@@ -19,10 +31,12 @@ export const Dogs = () => {
         const inputValue = dog.name
           .toLowerCase()
           .includes(searchTerm.trim().toLowerCase())
+        const filterValue =
+          getDogSize(dog.weight) === size || size === DogSizeType.ALL
 
-        return inputValue
+        return inputValue && filterValue
       }),
-    [searchTerm],
+    [searchTerm, size],
   )
 
   const getSortedDogs = (list: Dog[]) => {
@@ -61,6 +75,14 @@ export const Dogs = () => {
     ))
   }
 
+  const getSizes = () => {
+    return Object.values(DogSizeType).map((size: string) => (
+      <option key={size} value={size}>
+        {size}
+      </option>
+    ))
+  }
+
   return (
     <section className="dogs-page">
       <h1>Lista ras psów</h1>
@@ -76,6 +98,14 @@ export const Dogs = () => {
         />
       </div>
       <div>
+        <select
+          value={size}
+          onChange={(event) => setSize(event.target.value as DogSizeType)}
+          className="dogs-page__search"
+        >
+          {getSizes()}
+        </select>
+
         <select
           value={sortOrder}
           onChange={(event) =>
