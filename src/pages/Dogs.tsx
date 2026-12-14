@@ -88,7 +88,7 @@ export const Dogs = () => {
 
         return inputValue && filterValue;
       }),
-    [searchTerm, size],
+    [searchTerm, size, dogsList],
   );
 
   const getSortedDogs = (list: DogsData[]) => {

@@ -1,25 +1,25 @@
 import { Link } from 'react-router'
-import type { Dog } from '../../types.ts'
 import './DogCard.css'
+import type { DogsData } from '../../types/DogsData'
 
 type DogCardProps = {
-  dog: Dog
+  dog: DogsData
 }
 
 export const DogCard = ({ dog }: DogCardProps) => {
   return (
     <article className="dog-card">
-      <h2>{dog.name}</h2>
+      <h2>{dog.attributes.name}</h2>
 
       <dl className="dog-card__details">
         <div>
           <dt>Waga</dt>
-          <dd>{dog.weight} kg</dd>
+          <dd>{dog.attributes.female_weight.min} - {dog.attributes.female_weight.max} kg</dd>
         </div>
 
         <div>
-          <dt>Cena</dt>
-          <dd>{dog.price} PLN</dd>
+          <dt>Wzrost</dt>
+          <dd>{dog.attributes.female_weight.min} - {dog.attributes.female_height.max} cm</dd>
         </div>
       </dl>
 
