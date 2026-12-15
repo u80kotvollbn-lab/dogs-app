@@ -69,12 +69,24 @@ export const Dogs = () => {
   // Pobierz dane z dogsAPI i przypisz do dogList
   useEffect(() => {
     async function getDogs() {
-      const response = await fetch("https://dogapi.dog/api/v2/breeds");
+      try {
 
-      const { data } = await response.json();
-      setDogsList(data);
-      setLoader(false);
+        const response = await fetch("https://dogapi.dog/api/v2/breeds");
+
+        const { data } = await response.json();
+        setDogsList(data);
+
+      } catch (error) {
+
+        console.log(error)
+
+      } finally {
+
+        setLoader(false);
+
+      }
     }
+
 
     getDogs();
 
