@@ -1,102 +1,112 @@
-import { useMemo, useState } from 'react'
-import { useOutletContext, useSearchParams } from 'react-router'
-import type { DogsOutletContext } from '../layouts/DogsLayout.tsx'
-import dogs from '../data/dogs.json'
-import type { Dog } from '../types.ts'
-import { DogCard } from '../components/DogCard/DogCard.tsx'
-import { SortOrderType } from '../types/SortOrder.ts'
-import { DogSizeType } from '../types/DogSize.ts'
-import './Dogs.css'
-
-const dogList: Dog[] = dogs as Dog[]
+import { useMemo, useState, useEffect } from "react";
+import { useOutletContext, useSearchParams } from "react-router";
+import type { DogsOutletContext } from "../layouts/DogsLayout.tsx";
+import { DogCard } from "../components/DogCard/DogCard.tsx";
+import { SortOrderType } from "../types/SortOrder.ts";
+import { DogSizeType } from "../types/DogSize.ts";
+import "./Dogs.css";
+import type { DogsData } from "../types/DogsData.ts";
 
 const sortToParam: Record<SortOrderType, string | null> = {
   [SortOrderType.DEFAULT]: null,
-  [SortOrderType.NAME_ASC]: 'name-asc',
-  [SortOrderType.PRICE_ASC]: 'price-asc',
-  [SortOrderType.PRICE_DESC]: 'price-desc',
-}
+  [SortOrderType.NAME_ASC]: "name-asc",
+  [SortOrderType.WEIGHT_ASC]: "weight-asc",
+  [SortOrderType.WEIGHT_DESC]: "weight-desc",
+};
 
 const paramToSort = (param: string | null): SortOrderType => {
   switch (param) {
-    case 'name-asc':
-      return SortOrderType.NAME_ASC
-    case 'price-asc':
-      return SortOrderType.PRICE_ASC
-    case 'price-desc':
-      return SortOrderType.PRICE_DESC
+    case "name-asc":
+      return SortOrderType.NAME_ASC;
+    case "weight-asc":
+      return SortOrderType.WEIGHT_ASC;
+    case "weight-desc":
+      return SortOrderType.WEIGHT_DESC;
     default:
-      return SortOrderType.DEFAULT
+      return SortOrderType.DEFAULT;
   }
-}
+};
 
 const sizeToParam: Record<DogSizeType, string | null> = {
   [DogSizeType.ALL]: null,
-  [DogSizeType.SMALL]: 'small',
-  [DogSizeType.MEDIUM]: 'medium',
-  [DogSizeType.LARGE]: 'large',
-}
+  [DogSizeType.SMALL]: "small",
+  [DogSizeType.MEDIUM]: "medium",
+  [DogSizeType.LARGE]: "large",
+};
 
 const paramToSize = (param: string | null): DogSizeType => {
   switch (param) {
-    case 'small':
-      return DogSizeType.SMALL
-    case 'medium':
-      return DogSizeType.MEDIUM
-    case 'large':
-      return DogSizeType.LARGE
+    case "small":
+      return DogSizeType.SMALL;
+    case "medium":
+      return DogSizeType.MEDIUM;
+    case "large":
+      return DogSizeType.LARGE;
     default:
-      return DogSizeType.ALL
+      return DogSizeType.ALL;
   }
-}
+};
 
 const getDogSize = (weight: number): DogSizeType => {
   if (weight <= 5) {
-    return DogSizeType.SMALL
+    return DogSizeType.SMALL;
   }
   if (weight <= 10) {
-    return DogSizeType.MEDIUM
+    return DogSizeType.MEDIUM;
   }
-  return DogSizeType.LARGE
-}
+  return DogSizeType.LARGE;
+};
 
 export const Dogs = () => {
-  const [searchTerm, setSearchTerm] = useState('')
-  const { favorites } = useOutletContext<DogsOutletContext>()
-  const [searchParams, setSearchParams] = useSearchParams()
-  const sortOrder = paramToSort(searchParams.get('sort'))
-  const size = paramToSize(searchParams.get('size'))
+  const [searchTerm, setSearchTerm] = useState("");
+  const { favorites } = useOutletContext<DogsOutletContext>();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [dogsList, setDogsList] = useState<DogsData[]>([]);
+  const sortOrder = paramToSort(searchParams.get("sort"));
+  const size = paramToSize(searchParams.get("size"));
+
+  // Pobierz dane z dogsAPI i przypisz do dogList
+  useEffect(() => {
+    async function getDogs() {
+      const response = await fetch("https://dogapi.dog/api/v2/breeds");
+
+      const { data } = await response.json();
+      setDogsList(data);
+    }
+
+    getDogs();
+  }, []);
 
   const filteredDogs = useMemo(
     () =>
-      dogList.filter((dog) => {
-        const inputValue = dog.name
+      dogsList.filter((dog) => {
+        const inputValue = dog.attributes.name
           .toLowerCase()
-          .includes(searchTerm.trim().toLowerCase())
+          .includes(searchTerm.trim().toLowerCase());
         const filterValue =
-          getDogSize(dog.weight) === size || size === DogSizeType.ALL
+          getDogSize(dog.attributes.female_weight.max) === size || size === DogSizeType.ALL;
 
-        return inputValue && filterValue
+        return inputValue && filterValue;
       }),
-    [searchTerm, size],
-  )
+    [searchTerm, size, dogsList],
+  );
 
-  const getSortedDogs = (list: Dog[]) => {
+  const getSortedDogs = (list: DogsData[]) => {
     switch (sortOrder) {
-      case 'A-Z':
-        return [...list].sort((a, b) => a.name.localeCompare(b.name, 'pl'))
-      case 'Cena: od najniższej':
-        return [...list].sort((a, b) => a.price - b.price)
-      case 'Cena: od najwyższej':
-        return [...list].sort((a, b) => b.price - a.price)
+      case "A-Z":
+        return [...list].sort((a, b) => a.attributes.name.localeCompare(b.attributes.name, "pl"));
+      case "Waga: od najniższej":
+        return [...list].sort((a, b) => a.attributes.female_weight.max - b.attributes.female_weight.max);
+      case "Waga: od najwyższej":
+        return [...list].sort((a, b) => b.attributes.female_weight.max - a.attributes.female_weight.max);
       default:
-        return list
+        return list;
     }
-  }
+  };
 
   const getDogsList = () => {
     if (filteredDogs.length === 0) {
-      return <span>Nie znaleziono psów o podanej nazwie.</span>
+      return <span>Nie znaleziono psów o podanej nazwie.</span>;
     }
     return (
       <ul className="dogs-page__list">
@@ -106,50 +116,50 @@ export const Dogs = () => {
           </li>
         ))}
       </ul>
-    )
-  }
+    );
+  };
 
   const getSortMethod = () => {
     return Object.values(SortOrderType).map((sortOrder: string) => (
       <option key={sortOrder} value={sortOrder}>
         {sortOrder}
       </option>
-    ))
-  }
+    ));
+  };
 
   const getSizes = () => {
     return Object.values(DogSizeType).map((size: string) => (
       <option key={size} value={size}>
         {size}
       </option>
-    ))
-  }
+    ));
+  };
 
   const updateSortOrder = (value: SortOrderType) => {
     setSearchParams((prev) => {
-      const next = new URLSearchParams(prev)
-      const param = sortToParam[value]
+      const next = new URLSearchParams(prev);
+      const param = sortToParam[value];
       if (param) {
-        next.set('sort', param)
+        next.set("sort", param);
       } else {
-        next.delete('sort')
+        next.delete("sort");
       }
-      return next
-    })
-  }
+      return next;
+    });
+  };
 
   const updateSize = (value: DogSizeType) => {
     setSearchParams((prev) => {
-      const next = new URLSearchParams(prev)
-      const param = sizeToParam[value]
+      const next = new URLSearchParams(prev);
+      const param = sizeToParam[value];
       if (param) {
-        next.set('size', param)
+        next.set("size", param);
       } else {
-        next.delete('size')
+        next.delete("size");
       }
-      return next
-    })
-  }
+      return next;
+    });
+  };
 
   return (
     <section className="dogs-page">
@@ -189,5 +199,5 @@ export const Dogs = () => {
       </div>
       {getDogsList()}
     </section>
-  )
-}
+  );
+};
