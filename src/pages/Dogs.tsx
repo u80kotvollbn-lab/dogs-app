@@ -62,6 +62,7 @@ export const Dogs = () => {
   const { favorites } = useOutletContext<DogsOutletContext>();
   const [searchParams, setSearchParams] = useSearchParams();
   const [dogsList, setDogsList] = useState<DogsData[]>([]);
+  const [isLoading, setLoader] = useState<boolean>(true);
   const sortOrder = paramToSort(searchParams.get("sort"));
   const size = paramToSize(searchParams.get("size"));
 
@@ -72,9 +73,11 @@ export const Dogs = () => {
 
       const { data } = await response.json();
       setDogsList(data);
+      setLoader(false);
     }
 
     getDogs();
+    
   }, []);
 
   const filteredDogs = useMemo(
