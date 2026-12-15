@@ -77,7 +77,7 @@ export const Dogs = () => {
     }
 
     getDogs();
-    
+
   }, []);
 
   const filteredDogs = useMemo(
@@ -162,6 +162,12 @@ export const Dogs = () => {
       }
       return next;
     });
+  };
+
+  if (isLoading) {
+    return (
+      <h1>Loading...</h1>
+    )
   };
 
   return (
