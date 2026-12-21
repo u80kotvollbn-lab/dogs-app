@@ -12,7 +12,7 @@ export const DogDetails = () => {
   useEffect(() => {
     async function fetchDogData() {
       try {
-        const response = await fetch(`https://dogapi.dog/api/v2/breeds/${id}+1`);
+        const response = await fetch(`https://dogapi.dog/api/v2/breeds/${id}`);
         if (response.status === 404) {
           throw new Error("Nie znaleziono rasy o podanym identyfikatorze.");
         }
@@ -21,7 +21,9 @@ export const DogDetails = () => {
 
         setDogInfo(data);
       } catch (error: unknown) {
-        if (error instanceof Error) {
+        if (error instanceof TypeError) {
+          setErrorMessage("Brak połączenia.");
+        } else if (error instanceof Error) {
           setErrorMessage(error.message);
         }
       } finally {
