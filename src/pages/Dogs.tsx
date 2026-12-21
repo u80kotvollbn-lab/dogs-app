@@ -62,19 +62,34 @@ export const Dogs = () => {
   const { favorites } = useOutletContext<DogsOutletContext>();
   const [searchParams, setSearchParams] = useSearchParams();
   const [dogsList, setDogsList] = useState<DogsData[]>([]);
+  const [isLoading, setLoader] = useState<boolean>(true);
   const sortOrder = paramToSort(searchParams.get("sort"));
   const size = paramToSize(searchParams.get("size"));
 
   // Pobierz dane z dogsAPI i przypisz do dogList
   useEffect(() => {
     async function getDogs() {
-      const response = await fetch("https://dogapi.dog/api/v2/breeds");
+      try {
 
-      const { data } = await response.json();
-      setDogsList(data);
+        const response = await fetch("https://dogapi.dog/api/v2/breeds");
+
+        const { data } = await response.json();
+        setDogsList(data);
+
+      } catch (error) {
+
+        console.log(error)
+
+      } finally {
+
+        setLoader(false);
+
+      }
     }
 
+
     getDogs();
+
   }, []);
 
   const filteredDogs = useMemo(
@@ -159,6 +174,12 @@ export const Dogs = () => {
       }
       return next;
     });
+  };
+
+  if (isLoading) {
+    return (
+      <h1>Loading...</h1>
+    )
   };
 
   return (
